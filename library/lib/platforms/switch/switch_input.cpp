@@ -176,7 +176,9 @@ void SwitchInputManager::clearVibration(int controller)
 {
     Logger::debug("Vibration clear #{}", controller);
     hidInitializeVibrationDevices(m_vibration_device_handles[controller], 2, (HidNpadIdType)controller, HidNpadStyleTag_NpadJoyDual);
-    sendRumbleInternal(m_vibration_device_handles[controller], m_vibration_values[controller], 160.0f, 320.0f, 0.0f, 0.0f);
+    // All zero: no amplitude, at the neutral 160/320 Hz. Nonzero values turn the motors on
+    // (160 and 320 here once started a faint, endless rumble on Joy-Con 2).
+    sendRumbleInternal(m_vibration_device_handles[controller], m_vibration_values[controller], 0, 0, 0, 0);
 }
 
 void SwitchInputManager::updateUnifiedControllerState(ControllerState* state)
